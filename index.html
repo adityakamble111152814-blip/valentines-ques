@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #ff9aa2, #ffdde1);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 28px;
+  color: #ff0066;
+  text-shadow: 0 0 10px pink;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px pink; }
+  to { text-shadow: 0 0 20px red; }
+}
+
+button {
+  font-size: 18px;
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: red;
+  color: white;
+}
+
+#noBtn {
+  background: gray;
+  position: absolute;
+}
+
+#videoContainer {
+  display: none;
+  margin-top: 20px;
+}
+
+.hearts {
+  position: absolute;
+  color: red;
+  font-size: 24px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a5b7c8f3a.mp3?filename=romantic-ambient-110397.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+  <h1>Vidisha will you be my valentine? 💖</h1>
+
+  <button id="yesBtn" onclick="showVideo()">Yes 💋</button>
+  <button id="noBtn" onmouseover="moveNo()">No ❌</button>
+
+  <div id="videoContainer">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="250">
+  </div>
+</div>
+
+<script>
+function showVideo() {
+  document.getElementById("videoContainer").style.display = "block";
+  sparkle();
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.top = Math.random() * 200 - 100 + "px";
+  btn.style.left = Math.random() * 200 - 100 + "px";
+}
+
+function sparkle() {
+  for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "hearts";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+
+setInterval(sparkle, 2000);
+</script>
+
+</body>
+</html>
